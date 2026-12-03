@@ -3,7 +3,6 @@ const express = require("express");
 const router = express.Router();
 const authorsService = require("../services/authorsService");
 
-
 // Obtener todos los autores
 router.get("/", async (req, res) => {
     try {
@@ -17,7 +16,6 @@ router.get("/", async (req, res) => {
     }
 });
 
-
 // Obtener un autor por ID
 router.get("/:id", async (req, res) => {
     try {
@@ -30,7 +28,6 @@ router.get("/:id", async (req, res) => {
         }
 
         const author = await authorsService.getAuthorById(id);
-
 
         if (!author) {
             return res.status(404).json({
@@ -47,21 +44,29 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-
- // Crear un autor
+// Crear un autor
 router.post("/", async (req, res) => {
     try {
         const { name, email, bio } = req.body;
 
         // Validar campos obligatorios
-        if (!name || !email) {
+        if (
+            typeof name !== "string" ||
+            !name.trim() ||
+            typeof email !== "string" ||
+            !email.trim()
+        ) {
             return res.status(400).json({
                 message: "El nombre y el email son obligatorios"
             });
         }
 
         // Crear el autor
-        const author = await authorsService.createAuthor(name, email, bio);
+        const author = await authorsService.createAuthor(
+            name.trim(),
+            email.trim(),
+            bio
+        );
 
         res.status(201).json(author);
 
@@ -81,28 +86,37 @@ router.post("/", async (req, res) => {
     }
 });
 
-
- // Actualizar un autor
+// Actualizar un autor
 router.put("/:id", async (req, res) => {
     try {
         const id = parseInt(req.params.id);
 
-                if (isNaN(id) || id <= 0) {
+        if (isNaN(id) || id <= 0) {
             return res.status(400).json({
                 message: "El ID debe ser un número positivo"
             });
         }
-        
+
         const { name, email, bio } = req.body;
 
         // Validar campos obligatorios
-        if (!name || !email) {
+        if (
+            typeof name !== "string" ||
+            !name.trim() ||
+            typeof email !== "string" ||
+            !email.trim()
+        ) {
             return res.status(400).json({
                 message: "El nombre y el email son obligatorios"
             });
         }
 
-        const author = await authorsService.updateAuthor(id, name, email, bio);
+        const author = await authorsService.updateAuthor(
+            id,
+            name.trim(),
+            email.trim(),
+            bio
+        );
 
         if (!author) {
             return res.status(404).json({
@@ -127,7 +141,6 @@ router.put("/:id", async (req, res) => {
     }
 });
 
-
 // Eliminar un autor
 router.delete("/:id", async (req, res) => {
     try {
@@ -148,6 +161,7 @@ router.delete("/:id", async (req, res) => {
         }
 
         res.status(204).send();
+
     } catch (error) {
         console.error("Error al eliminar autor:", error);
         res.status(500).json({

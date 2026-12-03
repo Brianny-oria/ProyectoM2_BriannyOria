@@ -3,7 +3,7 @@ const pool = require("../config/db");
 
 // Obtener todos los autores
 const getAllAuthors = async () => {
-    const resultado = await pool.query("SELECT * FROM authors");
+    const resultado = await pool.query("SELECT * FROM authors ORDER BY id ASC");
     return resultado.rows;
 };
 

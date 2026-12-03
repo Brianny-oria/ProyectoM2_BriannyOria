@@ -22,10 +22,11 @@ app.get("/", (req, res) => {
 });
 
 
-// Manejar rutas que no existen
-app.use((req, res, next) => {
-    res.status(404).json({
-        message: "Ruta no encontrada"
+// Ruta principal
+app.get("/", (req, res) => {
+    res.json({
+        message: "Bienvenido a MiniBlog API",
+        description: "API REST para gestionar autores y publicaciones"
     });
 });
 

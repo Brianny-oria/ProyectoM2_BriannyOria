@@ -236,7 +236,8 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "minimum": 1
             },
             "description": "Identificador del autor"
           }
@@ -254,6 +255,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
           },
           "500": {
             "$ref": "#/components/responses/InternalError"
@@ -354,7 +358,8 @@
         "in": "path",
         "required": true,
         "schema": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 1
         },
         "description": "Identificador del recurso"
       }
@@ -389,11 +394,13 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "example": "Ana García"
           },
           "email": {
             "type": "string",
             "format": "email",
+            "minLength": 1,
             "example": "ana@example.com"
           },
           "bio": {
@@ -433,14 +440,17 @@
         "properties": {
           "title": {
             "type": "string",
+            "minLength": 1,
             "example": "Mi primera publicación"
           },
           "content": {
             "type": "string",
+            "minLength": 1,
             "example": "Contenido de ejemplo"
           },
           "author_id": {
             "type": "integer",
+            "minimum": 1,
             "example": 1
           },
           "published": {

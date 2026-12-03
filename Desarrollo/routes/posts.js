@@ -20,8 +20,16 @@ router.get("/", async (req, res) => {
 router.get("/author/:authorId", async (req, res) => {
     try {
         const authorId = parseInt(req.params.authorId);
+
+        if (isNaN(authorId) || authorId <= 0) {
+            return res.status(400).json({
+                message: "El ID del autor debe ser un número positivo"
+            });
+        }
+
         const posts = await postsService.getPostsByAuthor(authorId);
         res.json(posts);
+
     } catch (error) {
         console.error("Error al obtener publicaciones del autor:", error);
         res.status(500).json({
@@ -33,15 +41,15 @@ router.get("/author/:authorId", async (req, res) => {
 // Obtener una publicación por ID
 router.get("/:id", async (req, res) => {
     try {
-       const id = parseInt(req.params.id);
+        const id = parseInt(req.params.id);
 
-if (isNaN(id) || id <= 0) {
-    return res.status(400).json({
-        message: "El ID debe ser un número positivo"
-    });
-}
+        if (isNaN(id) || id <= 0) {
+            return res.status(400).json({
+                message: "El ID debe ser un número positivo"
+            });
+        }
 
-const post = await postsService.getPostById(id);
+        const post = await postsService.getPostById(id);
 
         if (!post) {
             return res.status(404).json({
@@ -50,6 +58,7 @@ const post = await postsService.getPostById(id);
         }
 
         res.json(post);
+
     } catch (error) {
         console.error("Error al obtener publicación:", error);
         res.status(500).json({
@@ -58,22 +67,28 @@ const post = await postsService.getPostById(id);
     }
 });
 
-
- // Crear una publicación
+// Crear una publicación
 router.post("/", async (req, res) => {
     try {
         const { title, content, author_id, published } = req.body;
 
         // Validar campos obligatorios
-        if (!title || !content || !author_id) {
+        if (
+            typeof title !== "string" ||
+            !title.trim() ||
+            typeof content !== "string" ||
+            !content.trim() ||
+            !Number.isInteger(author_id) ||
+            author_id <= 0
+        ) {
             return res.status(400).json({
-                message: "El título, contenido y autor son obligatorios"
+                message: "El título, contenido y un ID de autor válido son obligatorios"
             });
         }
 
         const post = await postsService.createPost(
-            title,
-            content,
+            title.trim(),
+            content.trim(),
             author_id,
             published
         );
@@ -83,7 +98,6 @@ router.post("/", async (req, res) => {
     } catch (error) {
         console.error("Error al crear publicación:", error);
 
-        // Comprobar si el autor existe
         if (error.code === "23503") {
             return res.status(400).json({
                 message: "El autor indicado no existe"
@@ -96,14 +110,12 @@ router.post("/", async (req, res) => {
     }
 });
 
-
-
- // Actualizar una publicación
+// Actualizar una publicación
 router.put("/:id", async (req, res) => {
     try {
         const id = parseInt(req.params.id);
 
-                if (isNaN(id) || id <= 0) {
+        if (isNaN(id) || id <= 0) {
             return res.status(400).json({
                 message: "El ID debe ser un número positivo"
             });
@@ -112,16 +124,23 @@ router.put("/:id", async (req, res) => {
         const { title, content, author_id, published } = req.body;
 
         // Validar campos obligatorios
-        if (!title || !content || !author_id) {
+        if (
+            typeof title !== "string" ||
+            !title.trim() ||
+            typeof content !== "string" ||
+            !content.trim() ||
+            !Number.isInteger(author_id) ||
+            author_id <= 0
+        ) {
             return res.status(400).json({
-                message: "El título, contenido y autor son obligatorios"
+                message: "El título, contenido y un ID de autor válido son obligatorios"
             });
         }
 
         const post = await postsService.updatePost(
             id,
-            title,
-            content,
+            title.trim(),
+            content.trim(),
             author_id,
             published
         );
@@ -149,7 +168,6 @@ router.put("/:id", async (req, res) => {
     }
 });
 
-
 // Eliminar una publicación
 router.delete("/:id", async (req, res) => {
     try {
@@ -170,6 +188,7 @@ router.delete("/:id", async (req, res) => {
         }
 
         res.status(204).send();
+
     } catch (error) {
         console.error("Error al eliminar publicación:", error);
         res.status(500).json({

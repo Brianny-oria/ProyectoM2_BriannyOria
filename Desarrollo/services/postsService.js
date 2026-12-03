@@ -3,7 +3,7 @@ const pool = require("../config/db");
 
 // Obtener todas las publicaciones
 const getAllPosts = async () => {
-    const resultado = await pool.query("SELECT * FROM posts");
+    const resultado = await pool.query("SELECT * FROM posts ORDER BY id ASC");
     return resultado.rows;
 };
 
