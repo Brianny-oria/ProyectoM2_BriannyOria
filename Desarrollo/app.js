@@ -18,12 +18,6 @@ app.use("/posts", postsRoutes);
 
 // Ruta principal
 app.get("/", (req, res) => {
-    res.json({ message: "Hello World" });
-});
-
-
-// Ruta principal
-app.get("/", (req, res) => {
     res.json({
         message: "Bienvenido a MiniBlog API",
         description: "API REST para gestionar autores y publicaciones"
