@@ -103,7 +103,7 @@ La documentación de los endpoints se encuentra en el archivo `openapi.json`, si
 
 La API está desplegada utilizando Railway y se conecta a una base de datos PostgreSQL alojada en la misma plataforma.
 
-**URL pública:** Pendiente de agregar.
+**URL pública:** https://proyectom2briannyoria-production.up.railway.app
 
 ## Estructura del proyecto
 
