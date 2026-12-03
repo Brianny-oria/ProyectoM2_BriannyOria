@@ -33,7 +33,7 @@ npm install
 
 4. Crear una base de datos en PostgreSQL.
 5. Configurar las variables de entorno utilizando el archivo `.env.example` como referencia.
-6. Ejecutar los scripts `setup.sql` y `seed.sql` para crear y cargar las tablas de la base de datos.
+6. Ejecutar los scripts `config/setup.sql` y `config/seed.sql` para crear y cargar las tablas de la base de datos.
 
 ## Variables de entorno
 
@@ -107,12 +107,12 @@ La API está desplegada utilizando Railway y se conecta a una base de datos Post
 
 ## Estructura del proyecto
 
-- `config/`: configuración de la conexión a PostgreSQL.
+- `config/`: contiene los scripts SQL para crear las tablas y cargar los datos iniciales.
 - `routes/`: rutas de los autores y las publicaciones.
 - `services/`: consultas a la base de datos.
 - `_test_/`: pruebas automatizadas.
 - `app.js`: configuración de Express.
 - `server.js`: inicio del servidor.
 - `openapi.json`: documentación de la API.
-- `setup.sql`: creación de las tablas.
-- `seed.sql`: datos iniciales de prueba.
+- `config/setup.sql`: creación de las tablas.
+- `config/seed.sql`: datos iniciales de prueba.
