@@ -1,7 +1,7 @@
 const app = require("./app");
 const pool = require("./config/db");
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Comprobar conexión con PostgreSQL
 pool.query("SELECT NOW()", (error, resultado) => {
